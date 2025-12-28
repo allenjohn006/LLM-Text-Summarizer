@@ -185,6 +185,18 @@ streamlit run frontend.py
 ```
 
 ---
+
+## 📸 Application Screenshots
+
+### Frontend UI
+![Streamlit UI](Images/UI.png)
+*Clean and intuitive interface for text input and summarization*
+
+### Summarization Output
+![Output Example](Images/Output.png)
+*Real-time summary display with reduction statistics*
+
+---
 ## 🔐 Security & Best Practices
 
 ✅ **API Key Management**
@@ -214,15 +226,6 @@ streamlit run frontend.py
 - **Summarization Time:** ~2-10 seconds (depends on text length & model)
 - **Max Input Size:** 50,000 characters
 - **Concurrent Requests:** Limited by OpenRouter API rate limits
-
-### Scalability Roadmap
-- [ ] Implement request caching (Redis)
-- [ ] Add request queuing for high-traffic scenarios
-- [ ] Database integration for summarization history
-- [ ] Multi-region deployment with load balancing
-- [ ] WebSocket support for real-time streaming
-- [ ] Model selection dropdown in frontend
-
 ---
 
 ## 🔮 Future Enhancements
