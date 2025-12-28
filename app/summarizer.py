@@ -2,13 +2,30 @@
 
 import os
 import google.generativeai as genai
-from dotenv import load_dotenv
+from dotenv import load_dotenv, find_dotenv
 
-# Load environment variables
-load_dotenv()
 
-# Configure Gemini
-genai.configure(api_key=os.getenv("GEMINI_API_KEY"))
+def _load_api_key() -> str:
+    """Load GEMINI_API_KEY from nearest .env (searching upward) with validation."""
+    env_path = find_dotenv()
+    load_dotenv(env_path)
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+
+    # --- DEBUG SECTION ---
+    if not api_key:
+        print("❌ CRITICAL: GEMINI_API_KEY is empty or None!")
+    else:
+        print(f"✅ Key Loaded Successfully: {api_key[:4]}...{api_key[-4:]}")
+        print(f"✅ Key Length: {len(api_key)} characters")
+    # ---------------------
+
+    if not api_key:
+        raise RuntimeError("GEMINI_API_KEY is missing. Set it in the .env at project root.")
+    return api_key
+
+
+# Configure Gemini with validated key
+genai.configure(api_key=_load_api_key())
 
 class TextSummarizer:
     """A class for summarizing text using Google Gemini API."""
