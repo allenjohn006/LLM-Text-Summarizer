@@ -15,13 +15,13 @@ st.set_page_config(
 
 # Header
 st.title("📝 LLM Text Summarizer")
-st.write("Summarize long text using Google Gemini AI")
+st.write("Summarize long text using OpenRouter AI")
 
 # Sidebar with info
 with st.sidebar:
     st.header("ℹ️ About")
     st.info(
-        "This app uses Google Gemini 1.5 Flash to generate "
+        "This app uses OpenRouter API to generate "
         "concise summaries of your text."
     )
     st.header("⚙️ How to Use")
@@ -109,4 +109,4 @@ if summarize_btn:
 
 # Footer
 st.markdown("---")
-st.caption("Powered by Google Gemini 1.5 Flash | Built with Streamlit")
+st.caption("Powered by OpenRouter API | Built with Streamlit")
